@@ -11,6 +11,12 @@
 
 Redeploy `trello-mcp` and publish the tool again so the registry picks up the new arguments.
 
+## 2026-10-31
+
+### Added
+
+- **`GET /register`** for the Weaver remote tool gateway. Tenant admins can register this server's HTTPS origin and sync without DevSecOps deploy. Execute stays on `POST /mcp`.
+
 ## 2026-07-24
 
 ### Changed

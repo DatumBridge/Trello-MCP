@@ -26,7 +26,7 @@
 
 - **stdio** — `python -m app.mcp_server` (Claude Desktop / Cursor)
 - **HTTP/SSE** — `uvicorn app.mcp_server:http_app` (DatumBridge platform)
-- **Docker** — port 8000, health check on `/health`
+- **Docker** — port 8000, health check on `/health`, remote gateway on `/register`
 
 ## Security boundaries
 

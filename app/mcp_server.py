@@ -792,6 +792,16 @@ async def health(request):
     return JSONResponse({"status": "ok", "service": "trello-mcp"})
 
 
+async def register(request):
+    from app.capability_bind import build_register_manifest
+
+    return JSONResponse(
+        build_register_manifest(
+            mcp, server_id="trello", name="Trello MCP", version="1.0.0"
+        )
+    )
+
+
 async def test_ui(request):
     """Serve the manual test UI for MCP tools."""
     ui_path = Path(__file__).resolve().parent.parent / "static" / "test-ui.html"
@@ -803,6 +813,7 @@ async def test_ui(request):
 http_app = Starlette(
     routes=[
         Route("/health", health),
+        Route("/register", register),
         Route("/test", test_ui),
         Route("/oauth/start", oauth_start_route),
         Route("/oauth/callback", oauth_callback),
